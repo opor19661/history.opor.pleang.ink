@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "Noto Sans Thai", sans-serif;
+  --font-sans: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0d1014;
+    color: #f4efe6;
+  }
+}
+
+/* Cinematic battlefield animations (compositor-only transform/opacity/filter) */
+@keyframes boss-breathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes boss-laugh-shake {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  12% {
+    transform: translateY(-10px) rotate(-2.5deg) scale(1.04);
+  }
+  25% {
+    transform: translateY(4px) rotate(2.5deg) scale(1.07);
+  }
+  38% {
+    transform: translateY(-14px) rotate(-2deg) scale(1.05);
+  }
+  52% {
+    transform: translateY(3px) rotate(2deg) scale(1.09);
+  }
+  66% {
+    transform: translateY(-12px) rotate(-2.5deg) scale(1.06);
+  }
+  80% {
+    transform: translateY(2px) rotate(1.5deg) scale(1.08);
+  }
+}
+
+@keyframes boss-inflate-hit {
+  0% {
+    filter: brightness(1);
+  }
+  25% {
+    filter: brightness(1.85) contrast(1.15);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes boss-tremble {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  20% {
+    transform: translate3d(-3px, 1px, 0);
+  }
+  40% {
+    transform: translate3d(3px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+  80% {
+    transform: translate3d(3px, 2px, 0);
+  }
+}
+
+@keyframes boss-critical-tremble {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-6px, 2px, 0) rotate(-1.2deg);
+  }
+  30% {
+    transform: translate3d(6px, -3px, 0) rotate(1.4deg);
+  }
+  45% {
+    transform: translate3d(-5px, -2px, 0) rotate(-1deg);
+  }
+  60% {
+    transform: translate3d(5px, 3px, 0) rotate(1.2deg);
+  }
+  75% {
+    transform: translate3d(-4px, 1px, 0) rotate(-0.8deg);
+  }
+  90% {
+    transform: translate3d(4px, -2px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes arena-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-9px, 5px, 0);
+  }
+  30% {
+    transform: translate3d(10px, -6px, 0);
+  }
+  45% {
+    transform: translate3d(-8px, -4px, 0);
+  }
+  60% {
+    transform: translate3d(7px, 5px, 0);
+  }
+  75% {
+    transform: translate3d(-5px, 2px, 0);
+  }
+  90% {
+    transform: translate3d(4px, -2px, 0);
+  }
+}
+
+@keyframes crimson-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  55% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes impact-flash {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes smoke-drift {
+  0% {
+    transform: translate3d(-6%, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+}
+
+@keyframes bubble-pop {
+  0% {
+    transform: scale(0.72) translateY(8px);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.05) translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes searchlight-sweep {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+    opacity: 0.16;
+  }
+  50% {
+    transform: rotate(18deg);
+    opacity: 0.28;
+  }
+}
+
+@keyframes whiteout-blast {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.96;
+  }
+  55% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.anim-boss-breathe {
+  animation: boss-breathe 3.4s ease-in-out infinite;
+}
+
+.anim-boss-laugh {
+  animation: boss-laugh-shake 0.42s ease-in-out 4;
+}
+
+.anim-boss-hit {
+  animation: boss-inflate-hit 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-boss-tremble {
+  animation: boss-tremble 0.28s linear infinite;
+}
+
+.anim-boss-critical {
+  animation: boss-critical-tremble 0.16s linear infinite;
+}
+
+.anim-arena-shake {
+  animation: arena-shake 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-crimson-flash {
+  animation: crimson-flash 0.9s ease-out forwards;
+}
+
+.anim-impact-flash {
+  animation: impact-flash 0.45s ease-out forwards;
+}
+
+.anim-smoke-drift {
+  animation: smoke-drift 18s ease-in-out infinite;
+}
+
+.anim-bubble-pop {
+  animation: bubble-pop 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-searchlight {
+  animation: searchlight-sweep 9s ease-in-out infinite;
+}
+
+.anim-whiteout-blast {
+  animation: whiteout-blast 1.5s ease-out forwards;
+}
+
+/* Crisp custom scrollbars for answer review */
+.tactical-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.tactical-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+.tactical-scroll::-webkit-scrollbar-thumb {
+  background: rgba(229, 162, 58, 0.4);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-boss-breathe,
+  .anim-boss-laugh,
+  .anim-boss-hit,
+  .anim-boss-tremble,
+  .anim-boss-critical,
+  .anim-arena-shake,
+  .anim-smoke-drift,
+  .anim-searchlight {
+    animation: none !important;
+  }
+}
